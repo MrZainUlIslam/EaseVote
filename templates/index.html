@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>EaseVote — AI Voting System</title>
+  <meta name="description" content="EaseVote — AI-assisted secure voting." />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <!-- Left Column -->
+      <div>
+        <div class="brand">
+          <div class="logo">EV</div>
+          <div>
+            <h1>EaseVote</h1>
+            <div class="lead">AI-verified secure voting</div>
+          </div>
+        </div>
+
+        <div class="left-info">
+          <div class="pill">Secure • Private • Verifiable</div>
+
+          <div class="progress" aria-hidden>
+            <i id="progressBar" style="width:0%"></i>
+          </div>
+
+          <div class="steps">
+            <div class="step-row"><div class="step-dot" id="dot1"></div><div class="step-title">Welcome</div></div>
+            <div class="step-row"><div class="step-dot" id="dot2"></div><div class="step-title">Agreement</div></div>
+            <div class="step-row"><div class="step-dot" id="dot3"></div><div class="step-title">CNIC Scan</div></div>
+            <div class="step-row"><div class="step-dot" id="dot4"></div><div class="step-title">Select Candidate</div></div>
+            <div class="step-row"><div class="step-dot" id="dot5"></div><div class="step-title">Live Photo</div></div>
+            <div class="step-row"><div class="step-dot" id="dot6"></div><div class="step-title">Done</div></div>
+          </div>
+
+          <div class="muted-small" style="margin-top:16px">Works on mobile and desktop. Use HTTPS for camera access.</div>
+        </div>
+
+        <footer class="small">Powered by AI-driven verification & secure digital voting infrastructure.</footer>
+      </div>
+
+      <!-- Right Column -->
+      <div class="view">
+        <!-- Stage 1: Welcome -->
+        <section class="stage active" id="stage-1">
+          <div class="panel">
+
+            <!-- ✨ AI ASSISTANT ANIMATION YOU SELECTED -->
+            <lottie-player
+              src="https://lottie.host/03b569be-f575-4859-83f7-05d21e2ef307/5hC2Se98ZJ.json"
+              background="transparent"
+              speed="1"
+              style="width:180px; height:180px; margin:0 auto"
+              loop
+              autoplay>
+            </lottie-player>
+
+            <h2>Welcome to <strong>EaseVote</strong></h2>
+            <p class="muted">Secure voting experience with AI verification.</p>
+            <div style="margin-top:16px"><button class="btn" id="btnStart">Get Started</button></div>
+          </div>
+        </section>
+
+        <!-- Stage 2: Agreement -->
+        <section class="stage" id="stage-2">
+          <div class="panel">
+            <h2>Requirements & Agreement</h2>
+            <p class="muted">Please confirm the following before proceeding.</p>
+            <div style="text-align:left; margin-top:12px">
+              <ul class="muted-small">
+                <li>Valid CNIC is required.</li>
+                <li>Live photo will be captured for verification.</li>
+                <li>Once submitted, votes cannot be changed.</li>
+              </ul>
+            </div>
+
+            <div style="margin-top:16px"><label style="display:flex; gap:10px; align-items:center; justify-content:center"><input type="checkbox" id="agreeChk"> I agree to the terms</label></div>
+            <div style="margin-top:14px"><button class="btn" id="btnAgree">Proceed</button></div>
+          </div>
+        </section>
+
+        <!-- Stage 3: CNIC Scan -->
+        <section class="stage" id="stage-3">
+          <div class="panel">
+            <h2>Scan CNIC</h2>
+            <p class="muted">Point your rear camera at the CNIC card. We'll extract CNIC data for verification.</p>
+            <div class="camera-wrap">
+              <video id="preview" autoplay playsinline></video>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px; justify-content:center">
+              <button class="btn" id="btnCaptureCNIC">Scan CNIC</button>
+              <button class="btn secondary" id="btnSwitchCam">Switch Camera</button>
+            </div>
+            <p id="cnicMsg" class="muted-small" style="color:#ffb4b4"></p>
+          </div>
+        </section>
+
+        <!-- Stage 4: Candidate Selection -->
+        <section class="stage" id="stage-4">
+          <div class="panel">
+            <h2>Select Candidate</h2>
+            <p class="muted">Choose exactly one candidate.</p>
+            <div class="candidates" id="candidates">
+              <div class="card-cand" data-val="A"><strong>Candidate A</strong></div>
+              <div class="card-cand" data-val="B"><strong>Candidate B</strong></div>
+              <div class="card-cand" data-val="C"><strong>Candidate C</strong></div>
+              <div class="card-cand" data-val="D"><strong>Candidate D</strong></div>
+            </div>
+            <p id="candMsg" class="muted-small" style="color:#ffb4b4"></p>
+            <div style="margin-top:14px"><button class="btn" id="btnToPhoto">Proceed to Live Photo</button></div>
+          </div>
+        </section>
+
+        <!-- Stage 5: Live Photo -->
+        <section class="stage" id="stage-5">
+          <div class="panel">
+            <h2>Capture Live Photo</h2>
+            <p class="muted">Follow the instructions for accurate face verification.</p>
+            <div class="camera-wrap" style="margin-top:12px"><video id="previewFace" autoplay playsinline></video></div>
+            <div style="margin-top:12px; display:flex; gap:8px; justify-content:center">
+              <button class="btn" id="btnCaptureFace">Capture & Verify</button>
+              <button class="btn secondary" id="btnRetake">Retake</button>
+            </div>
+            <p id="faceMsg" class="muted-small" style="color:#ffb4b4"></p>
+          </div>
+        </section>
+
+        <!-- Stage 6: Done -->
+        <section class="stage" id="stage-6">
+          <div class="panel">
+
+            <!-- ✅ SUCCESS CHECKMARK ANIMATION YOU SELECTED -->
+            <lottie-player
+              src="https://lottie.host/bbfe2971-5068-45af-86f1-4ea315c344c7/udqfOZfyUI.json"
+              background="transparent"
+              speed="1"
+              style="width:140px; height:140px; margin:0 auto"
+              autoplay>
+            </lottie-player>
+
+            <h2>Vote Submitted</h2>
+            <p class="muted">Thank you — your vote has been recorded securely.</p>
+            <div style="margin-top:12px"><button class="btn" id="btnFinish">Finish</button></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="tmpCanvas" style="display:none"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
